@@ -1,0 +1,84 @@
+<% layout("layouts/boilerplate") %>
+<div class="row mt-4">
+    <div class="col-8 offset-2">
+    <h3>Edit Your Listing</h3>
+    <form action="/listings/<%= listing._id %>?_method=PUT" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" name="listing[title]" value="<%= listing.title %>" class="form-control" required>
+            <div class="invalid-feedback">Enter a valid title</div>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea name="listing[description]" class="form-control" required><%= listing.description %></textarea>
+            <div class="invalid-feedback">Enter a valid description</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Original Listing Image</label><br>
+            <img src="<%= originalImageUrl %>" alt="" height="150" width="250" style="border-radius: 0.5rem;">
+        </div>
+        <div class="mb-3">
+            <label for="image" class="form-label">Upload New Image</label>
+            <input type="file" name="listing[image]" value="<%= listing.image %>" class="form-control">
+        </div>
+        <div class="row">
+            <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input name="listing[price]" value="<%= listing.price %>" class="form-control" required>
+            <div class="invalid-feedback">Enter a valid price</div>
+        </div>
+        <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" name="listing[country]" value="<%= listing.country %>" class="form-control" required>
+            <div class="invalid-feedback">Enter a valid country name</div>
+        </div>
+        </div>
+        <div class="row">
+            <div class="mb-3 col-md-4">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" name="listing[location]" value="<%= listing.location %>" class="form-control" required>
+                <div class="invalid-feedback">Enter a valid location</div>
+            </div>
+            <div class="mb-3 col-md-8">
+                <label for="category" class="form-label">Category</label>
+                <select name="listing[category]" class="form-select">
+                    <option value="Mountain" <%= listing.category === "Mountain" ? "selected" : "" %>>
+                        Mountain
+                    </option>
+                    <option value="Room" <%= listing.category === "Room" ? "selected" : "" %>>
+                        Room
+                    </option>
+                    <option value="City" <%= listing.category === "City" ? "selected" : "" %>>
+                        City
+                    </option>
+                    <option value="Pool" <%= listing.category === "Pool" ? "selected" : "" %>>
+                        Pool
+                    </option>
+                    <option value="Beach" <%= listing.category === "Beach" ? "selected" : "" %>>
+                        Beach
+                    </option>
+                    <option value="Lakefront" <%= listing.category === "Lakefront" ? "selected" : "" %>>
+                        Lakefront
+                    </option>
+                    <option value="Camping" <%= listing.category === "Camping" ? "selected" : "" %>>
+                        Camping
+                    </option>
+                    <option value="Farm" <%= listing.category === "Farm" ? "selected" : "" %>>
+                        Farm
+                    </option>
+                    <option value="Dome" <%= listing.category === "Dome" ? "selected" : "" %>>
+                        Dome
+                    </option>
+                    <option value="Boat" <%= listing.category === "Boat" ? "selected" : "" %>>
+                        Boat
+                    </option>
+                    <option value="Other" <%= listing.category === "Other" ? "selected" : "" %>>
+                        Other
+                    </option>
+                </select>
+            </div>
+        </div> 
+        <button class="btn btn-dark btn-edit mb-3">Edit</button>
+    </form>
+</div>
+</div>
